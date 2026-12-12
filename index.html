@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080d18">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="JAMFIT">
+  <meta name="description" content="Your personal workout, nutrition and healthy-habits companion.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+  <title>JAMFIT</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">YOUR PERSONAL FITNESS SPACE</div>
+        <h1>JAM<span>FIT</span><i class="pulse"></i></h1>
+      </div>
+      <div class="avatar" aria-label="JAMFIT">JF</div>
+    </header>
+
+    <main>
+      <section class="hero card">
+        <div class="hero-copy">
+          <p class="eyebrow blue">WELCOME BACK</p>
+          <h2>Build strength.<br><span>Find your rhythm.</span></h2>
+          <p class="muted">A steady plan for training, fuelling and recovery.</p>
+        </div>
+        <div class="hero-mark" aria-hidden="true"><div class="ring"><b>JF</b></div></div>
+      </section>
+
+      <nav class="tabs" aria-label="Main sections">
+        <button class="tab active" data-tab="workouts">Workouts</button>
+        <button class="tab" data-tab="nutrition">Nutrition</button>
+        <button class="tab" data-tab="habits">Habits</button>
+        <button class="tab" data-tab="progress">Progress</button>
+      </nav>
+
+      <section id="workouts" class="panel active">
+        <div class="section-head">
+          <div><p class="eyebrow">YOUR WEEK</p><h2>Training plan</h2></div>
+          <span class="pill">3 days / week</span>
+        </div>
+        <div class="week-grid">
+          <div class="day-card"><span>MON</span><strong>A</strong><small>Full body</small></div>
+          <div class="day-card"><span>WED</span><strong>B</strong><small>Full body</small></div>
+          <div class="day-card"><span>FRI</span><strong class="blue-text">A</strong><small>Full body</small></div>
+        </div>
+        <p class="hint">Next week: B · A · B. Keep alternating A and B each week.</p>
+        <div class="workout-switch">
+          <button class="switch active" data-workout="A">Workout A</button>
+          <button class="switch" data-workout="B">Workout B</button>
+        </div>
+        <div class="progress-line"><div id="workout-progress"></div></div>
+        <div class="exercise-list" id="exercise-list"></div>
+        <div class="row-actions">
+          <button class="secondary-btn" id="reset-workout">Reset this workout</button>
+          <span class="muted small" id="workout-count">0 / 5 complete</span>
+        </div>
+        <div class="notice"><b>Train safely</b><br>Warm up for 5–10 minutes. Use comfortable weights, controlled technique and rest between sets. Ask a gym instructor to check unfamiliar exercises. Stop if something hurts.</div>
+      </section>
+
+      <section id="nutrition" class="panel">
+        <div class="section-head"><div><p class="eyebrow">FUEL YOUR DAY</p><h2>Balanced eating</h2></div><span class="pill">No calorie counting</span></div>
+        <p class="muted">Use this as inspiration, not a strict meal plan. Eat regularly and enough to support growth, school, activity and recovery.</p>
+        <div class="meal-grid">
+          <article class="meal-card"><div class="meal-icon">☀️</div><div><h3>Breakfast</h3><p>Eggs and wholemeal toast with fruit, or porridge with milk and berries.</p></div></article>
+          <article class="meal-card"><div class="meal-icon">🥪</div><div><h3>Lunch</h3><p>Chicken, tuna, egg or bean wrap/sandwich with vegetables and yoghurt or fruit.</p></div></article>
+          <article class="meal-card"><div class="meal-icon">🍌</div><div><h3>Snack</h3><p>Banana, yoghurt, nuts, cheese and crackers, or another snack you enjoy.</p></div></article>
+          <article class="meal-card"><div class="meal-icon">🍽️</div><div><h3>Dinner</h3><p>Fish, chicken, beans or tofu with rice, pasta or potatoes and vegetables.</p></div></article>
+        </div>
+        <div class="two-cards">
+          <div class="mini-card"><span class="mini-icon">💧</span><h3>Hydration</h3><p>Drink water regularly, especially around activity.</p></div>
+          <div class="mini-card"><span class="mini-icon">🥬</span><h3>Nutrients</h3><p>Include iron-rich foods, vitamin C sources, calcium and varied foods.</p></div>
+        </div>
+        <div class="notice"><b>A note about health</b><br>If you have been told you have anaemia, prediabetes or a thyroid concern, follow up with your GP and a parent/guardian. Ask them for advice tailored to your blood tests. Don't start restrictive diets or supplements without medical guidance.</div>
+      </section>
+
+      <section id="habits" class="panel">
+        <div class="section-head"><div><p class="eyebrow">SMALL STEPS ADD UP</p><h2>Weekly habits</h2></div><span class="pill" id="habit-total">0 / 7</span></div>
+        <div class="habit-list" id="habit-list"></div>
+        <div class="progress-line"><div id="habit-progress"></div></div>
+        <button class="secondary-btn full" id="reset-habits">Reset this week's habits</button>
+        <p class="hint">Your habit ticks are saved on this device in this browser.</p>
+      </section>
+
+      <section id="progress" class="panel">
+        <div class="section-head"><div><p class="eyebrow">NOTICE YOUR WINS</p><h2>Progress log</h2></div><span class="pill">Strength & stamina</span></div>
+        <p class="muted">Track things your body can do. No body measurements or weigh-ins needed.</p>
+        <form id="progress-form" class="log-form">
+          <label for="log-date">Date</label><input id="log-date" type="date" required>
+          <label for="log-win">A win from today</label><textarea id="log-win" rows="3" maxlength="240" placeholder="E.g. I learned the row machine technique or walked comfortably for longer." required></textarea>
+          <button class="primary-btn" type="submit">Save progress</button>
+        </form>
+        <div id="progress-entries" class="entries"></div>
+      </section>
+    </main>
+    <footer><span>JAMFIT</span><span>CONSISTENCY OVER PERFECTION</span></footer>
+  </div>
+  <script src="app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+    }
+  </script>
+</body>
+</html>
